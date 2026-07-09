@@ -61,6 +61,8 @@ When a feature is complete:
 When opening a pull request:
 
 - Use a descriptive Conventional Commit title.
+- Use the Conventional Commit message as the pull request title so squash
+  merges produce clean commit history without manual editing.
 - Include `Closes #<issue-number>` in the description so the linked issue
   closes automatically after merge.
 - Recommend a squash merge.
