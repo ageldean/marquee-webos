@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './layouts/AppShell'
 import { HomePage } from './pages/HomePage'
+import { LoginPage } from './pages/LoginPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 import { SettingsPage } from './pages/SettingsPage'
 import './App.css'
@@ -19,15 +20,7 @@ function App() {
             />
           }
         />
-        <Route
-          path="login"
-          element={
-            <PlaceholderPage
-              title="Login"
-              description="Authentication has not been configured yet."
-            />
-          }
-        />
+        <Route path="login" element={<LoginPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
