@@ -23,7 +23,7 @@ The webOS CLI packages `dist/` with `--no-minify` because Vite has already
 bundled and optimized the application.
 
 `src/App.tsx` owns the top-level route table. Shared page framing lives in
-`components/AppShell.tsx`, while each route renders a component from `pages/`.
+`layouts/AppShell.tsx`, while each route renders a component from `pages/`.
 Unknown routes currently return to the home page.
 
 ## Source directories
@@ -32,8 +32,9 @@ Unknown routes currently return to the home page.
 src/
 ├── api/          # Transport clients and endpoint modules (currently empty)
 ├── assets/       # Images, fonts, and other imported static assets
-├── components/   # Reusable presentation and layout components
+├── components/   # Reusable presentation and focus components
 ├── hooks/        # Reusable React hooks and UI-side orchestration
+├── layouts/      # Shared route framing
 ├── pages/        # Route-level screens
 ├── services/     # Platform and domain integrations outside React
 ├── store/        # Shared client state, introduced only when needed
