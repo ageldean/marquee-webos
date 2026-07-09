@@ -58,6 +58,15 @@ When a feature is complete:
    - Deployment impact
 7. Wait for human review before merging.
 
+When opening a pull request:
+
+- Use a descriptive Conventional Commit title.
+- Include `Closes #<issue-number>` in the description so the linked issue
+  closes automatically after merge.
+- Recommend a squash merge.
+- Use the pull request's Conventional Commit title as the final commit message
+  on `main`, rather than GitHub's default merge commit message.
+
 ## Architecture
 
 Follow the dependency boundaries described in `ARCHITECTURE.md`.
