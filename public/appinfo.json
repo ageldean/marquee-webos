@@ -1,0 +1,13 @@
+{
+  "id": "com.marquee.app.marquee",
+  "version": "0.1.0",
+  "vendor": "Marquee",
+  "type": "web",
+  "main": "index.html",
+  "title": "Marquee",
+  "icon": "icon.png",
+  "largeIcon": "large-icon.png",
+  "appDescription": "Marquee for LG webOS",
+  "resolution": "1920x1080",
+  "iconColor": "#101116"
+}

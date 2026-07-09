@@ -16,6 +16,12 @@
 around the application because a packaged webOS app has no server to handle
 history fallback routes.
 
+Vite uses a relative production base so bundled assets resolve when webOS
+launches `index.html` from the installed package. Files in `public/`, including
+`appinfo.json` and launcher icons, are copied unchanged to the root of `dist/`.
+The webOS CLI packages `dist/` with `--no-minify` because Vite has already
+bundled and optimized the application.
+
 `src/App.tsx` owns the top-level route table. Shared page framing lives in
 `components/AppShell.tsx`, while each route renders a component from `pages/`.
 Unknown routes currently return to the home page.
