@@ -2,8 +2,8 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './layouts/AppShell'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
-import { PlaceholderPage } from './pages/PlaceholderPage'
 import { SettingsPage } from './pages/SettingsPage'
+import { WatchLivePage } from './pages/WatchLivePage'
 import './App.css'
 
 function App() {
@@ -11,15 +11,7 @@ function App() {
     <Routes>
       <Route element={<AppShell />}>
         <Route index element={<HomePage />} />
-        <Route
-          path="watch-live"
-          element={
-            <PlaceholderPage
-              title="Watch Live"
-              description="Live playback will be available in a future update."
-            />
-          }
-        />
+        <Route path="watch-live" element={<WatchLivePage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -8,7 +8,7 @@ export function AppShell() {
 
   useTvBackHandler({
     enabled: !isHome,
-    onBack: () => navigate('/'),
+    onBack: () => navigate('/', { replace: true }),
   })
 
   return (
