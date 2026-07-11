@@ -61,10 +61,19 @@ React shell.
 
 ### Top-level packaged-app navigation
 
-Top-level navigation worked well enough for Watch Marquee itself, but it is not
-the preferred production architecture because it can take over the packaged app
-webview. After entering Watch Marquee, reopening the app could restore the
-Watch Marquee document instead of the native React home screen.
+Top-level navigation worked for Watch Marquee itself during manual LG TV
+testing:
+
+- login succeeded,
+- streaming worked,
+- fullscreen playback worked,
+- Back behaved similarly to iframe mode by walking Marquee's internal history,
+- when no Marquee history remained, Back returned to the native React shell.
+
+However, top-level navigation is not the preferred production architecture
+because it takes over the packaged app webview. After entering Watch Marquee,
+closing and reopening the app restored Watch Marquee rather than the native
+React home screen.
 
 That behavior makes app-shell recovery ambiguous and creates a weaker native
 application boundary.
