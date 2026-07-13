@@ -60,7 +60,13 @@ export function WatchLivePage() {
           </p>
         </div>
 
-        <FocusContainer className="watch-live-page__actions">
+        <FocusContainer
+          className="watch-live-page__actions"
+          direction="vertical"
+          focusResetKey={frameLoadAttempt}
+          initialFocusIndex={0}
+          wrap={false}
+        >
           <FocusableButton onClick={openWatchMarqueeInExternalBrowser}>
             Open in LG Browser
           </FocusableButton>
@@ -90,6 +96,10 @@ export function WatchLivePage() {
                 <FocusContainer
                   aria-label="Watch Live recovery actions"
                   className="watch-live-page__status-actions"
+                  direction="vertical"
+                  focusResetKey={`${frameState}-${frameLoadAttempt}`}
+                  initialFocusIndex={0}
+                  wrap={false}
                 >
                   <FocusableButton onClick={handleRetry}>
                     Retry embedded Watch Live
