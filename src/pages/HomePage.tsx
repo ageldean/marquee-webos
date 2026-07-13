@@ -26,13 +26,6 @@ export function HomePage() {
           Watch Live
         </FocusableButton>
         <FocusableButton
-          leadingIcon={<span>●</span>}
-          onClick={() => navigate('/login')}
-          role="menuitem"
-        >
-          Login
-        </FocusableButton>
-        <FocusableButton
           leadingIcon={<span>⚙</span>}
           onClick={() => navigate('/settings')}
           role="menuitem"

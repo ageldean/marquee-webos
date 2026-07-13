@@ -93,26 +93,15 @@ than generic utility modules.
 
 ## Planned services
 
-### `AuthService`
-
-Coordinates Marquee's supported authentication flow, session lifecycle,
-sign-in state, and sign-out. Credentials and tokens must never be exposed to
-presentation components or logs.
-
 ### `PlaybackService`
 
 Coordinates playback session preparation and provides a typed boundary between
 Marquee playback data and the platform player.
 
-### `StorageService`
-
-Wraps persistent storage available on webOS. It owns serialization, schema
-versioning, safe reads, and removal of sensitive session data.
-
 ### `SettingsService`
 
-Owns application preferences, defaults, validation, and persistence through
-`StorageService`.
+Owns application preferences, defaults, validation, and persistence once
+settings need to survive app restarts.
 
 ## Navigation
 
@@ -120,8 +109,6 @@ The target product journey is:
 
 ```text
 Home
-  ↓
-Login
   ↓
 Watch Live
   ↓
@@ -133,14 +120,20 @@ Settings
 React Router uses `HashRouter` because a packaged webOS application has no
 server-side route fallback. Every page must define an initial focus target,
 support directional remote navigation, and return gracefully with Back.
-Authentication state may redirect users between Login and Watch Live once that
-feature exists.
+
+Watch Live embeds Marquee's hosted web experience. Marquee's page owns its own
+credential entry, authentication, session storage, authorization, and playback
+behavior inside that embedded context.
 
 ## Marquee integration
 
 API integration must use Marquee's existing authenticated web flow and normal
 service behavior. Implementations must respect authentication, authorization,
 subscription access, DRM, and other access controls.
+
+The native app must not implement a parallel credential, token, or session
+management flow unless Marquee provides a supported TV application contract in
+the future.
 
 Research notes may describe observable behavior at a high level, but repository
 documentation and source code must not contain secrets, tokens, captured

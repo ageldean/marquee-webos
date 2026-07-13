@@ -2,9 +2,10 @@
 
 ## Status
 
-Marquee authentication is under investigation. Implementation should continue
-only through an official or clearly supported application authentication
-contract that is safe to use from an LG webOS application.
+Native Marquee authentication is not part of the current application
+architecture. Watch Live uses Marquee's hosted web experience, and Marquee's
+own page remains responsible for credential entry, authentication, session
+storage, authorization, and playback.
 
 ## What was investigated
 
@@ -38,7 +39,7 @@ Without that contract, a successful authentication implementation would risk
 depending on private implementation details, embedded runtime credentials, or
 captured web traffic.
 
-## Required before implementation can complete
+## Required before native implementation can resume
 
 Before this issue can be completed, identify one of the following:
 
@@ -53,14 +54,12 @@ Any implementation must continue to avoid:
 - bypassing authentication, subscriptions, DRM, or access controls,
 - scraping private implementation details from the web app.
 
-## Intended implementation once the supported flow is confirmed
+## Current implementation
 
-When a supported contract is available:
+The native app does not maintain an `AuthService`, native Login screen,
+token model, cookie model, or auth session store. Users authenticate through
+Marquee's hosted Watch Live page.
 
-1. implement the provider behind `AuthService`,
-2. initiate sign-in from the Login page,
-3. return a typed `AuthSession` on success,
-4. persist the session through `AuthSessionStorage`,
-5. return structured user-friendly errors on failure,
-6. clear the session on logout,
-7. manually verify the flow on an LG webOS TV.
+If a supported native contract becomes available, reintroduce native
+authentication as a separate feature with a fresh architecture decision and TV
+validation plan.
