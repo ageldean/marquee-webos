@@ -7,13 +7,13 @@ subscriptions, DRM, or other access controls.
 
 ## Authentication
 
-Authentication will be coordinated by `AuthService`, with transport details
-isolated in `api/`. The UI should work with typed session states rather than
-raw credentials or transport responses.
+Authentication is currently owned by Marquee's hosted Watch Live web
+experience. The native app should not collect credentials, copy tokens, persist
+cookies, or maintain a parallel authentication session.
 
-Implementation details must be derived from the authenticated Marquee web
-application and its supported behavior. Authentication failures, expiration,
-sign-out, and reauthentication must be treated as normal application states.
+If Marquee later provides a supported TV application authentication contract,
+that work should be planned as a separate architecture decision before adding
+new native auth services or storage.
 
 ## Subscriptions
 
@@ -35,9 +35,9 @@ be preserved.
 
 ## Session management
 
-Session lifecycle includes restoration, expiration, refresh where officially
-supported, and explicit sign-out. Persistent values should be owned by
-`StorageService`, stored only when necessary, and cleared safely when invalid.
+Session lifecycle for Watch Live is currently handled by Marquee's hosted page
+inside the embedded web experience. Native code should not inspect or manage
+that session.
 
 ## Sensitive data policy
 

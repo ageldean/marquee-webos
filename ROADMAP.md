@@ -61,35 +61,17 @@ Acceptance criteria:
 - Focus is restored after route transitions and overlays.
 - Automated tests cover movement, wrapping, activation, and Back behavior.
 
-### Login UI
+### Hosted Marquee authentication
 
-Create a remote-friendly login experience without connecting it to Marquee.
-
-Acceptance criteria:
-
-- All controls are usable with a TV remote.
-- Validation and loading states are represented.
-- No credentials are logged or persisted.
-
-### Authentication
-
-Integrate Marquee's normal supported authentication flow behind `AuthService`.
+Use Marquee's hosted Watch Live web experience for credential entry,
+authentication, session storage, authorization, and playback.
 
 Acceptance criteria:
 
-- Successful and failed sign-in states are handled.
-- Sign-out clears the active session.
-- No authentication, DRM, or access control is bypassed.
-
-### Token Storage
-
-Persist authenticated session material through a dedicated storage boundary.
-
-Acceptance criteria:
-
-- Storage reads and writes are typed and versioned.
-- Sensitive values are never logged.
-- Expired or invalid sessions fail safely and can be cleared.
+- Watch Live loads Marquee's hosted authenticated web flow.
+- No native credential, token, cookie, or session store is implemented.
+- No authentication, DRM, subscription, or access control is bypassed.
+- Remote Back behavior and known webOS iframe limitations are documented.
 
 ### Subscription APIs
 
@@ -128,7 +110,7 @@ Add persistent, remote-friendly application preferences.
 Acceptance criteria:
 
 - Defaults and validation are owned by `SettingsService`.
-- Settings persist through `StorageService`.
+- Settings persist once a settings persistence boundary exists.
 - Changes are fully operable without pointer input.
 
 ### Polish
