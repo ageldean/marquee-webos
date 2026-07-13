@@ -47,7 +47,7 @@ future product workflows.
 
 Acceptance criteria:
 
-- Home, Login, Watch Live, and Settings routes use consistent TV layouts.
+- Home, Watch Live, and Settings routes use consistent TV layouts.
 - Initial focus is deterministic on every screen.
 - Shell behavior is verified on an LG TV.
 
@@ -105,13 +105,15 @@ Acceptance criteria:
 
 ### Settings
 
-Add persistent, remote-friendly application preferences.
+Provide remote-friendly application information and Watch Marquee
+troubleshooting.
 
 Acceptance criteria:
 
-- Defaults and validation are owned by `SettingsService`.
-- Settings persist once a settings persistence boundary exists.
-- Changes are fully operable without pointer input.
+- Application version is visible.
+- The embedded Watch Marquee responsibility boundary is clear.
+- The LG Browser fallback is reachable with the TV remote.
+- Troubleshooting guidance covers common loading and playback problems.
 
 ### Polish
 
