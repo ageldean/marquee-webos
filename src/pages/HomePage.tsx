@@ -16,7 +16,10 @@ export function HomePage() {
       <FocusContainer
         aria-label="Main menu"
         className="home-menu"
+        direction="vertical"
+        initialFocusIndex={0}
         role="menu"
+        wrap
       >
         <FocusableButton
           leadingIcon={<span>▶</span>}

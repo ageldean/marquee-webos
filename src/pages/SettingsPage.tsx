@@ -24,6 +24,9 @@ export function SettingsPage() {
         <FocusContainer
           aria-label="Settings actions"
           className="settings-page__actions"
+          direction="vertical"
+          initialFocusIndex={0}
+          wrap={false}
         >
           <FocusableButton onClick={openWatchMarqueeInExternalBrowser}>
             Open Watch Marquee in LG Browser
