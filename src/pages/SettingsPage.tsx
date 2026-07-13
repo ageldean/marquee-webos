@@ -1,23 +1,14 @@
 import { useNavigate } from 'react-router-dom'
 import { FocusableButton } from '../components/FocusableButton'
 import { FocusContainer } from '../components/FocusContainer'
+import { openWatchMarqueeInExternalBrowser } from '../services/WebOsBrowserService'
 
 const APP_VERSION = '0.1.0'
 
-interface SettingPlaceholder {
-  description: string
-  title: string
-}
-
-const FUTURE_SETTINGS: SettingPlaceholder[] = [
-  {
-    title: 'Account',
-    description: 'Sign-in and account details will appear here.',
-  },
-  {
-    title: 'Playback',
-    description: 'Playback preferences will be available in a future update.',
-  },
+const TROUBLESHOOTING_TIPS = [
+  'If Watch Live does not load, try opening Watch Marquee in the LG Browser.',
+  'If playback stalls, exit fullscreen, return to Watch Live, and start the stream again.',
+  'If sign-in is required, complete it inside Watch Marquee rather than this native app.',
 ]
 
 export function SettingsPage() {
@@ -28,7 +19,19 @@ export function SettingsPage() {
       <header className="settings-page__header">
         <p className="settings-page__eyebrow">Marquee</p>
         <h1>Settings</h1>
-        <p>Application information and preferences.</p>
+        <p>Application details and Watch Marquee troubleshooting.</p>
+
+        <FocusContainer
+          aria-label="Settings actions"
+          className="settings-page__actions"
+        >
+          <FocusableButton onClick={openWatchMarqueeInExternalBrowser}>
+            Open Watch Marquee in LG Browser
+          </FocusableButton>
+          <FocusableButton onClick={() => navigate('/')}>
+            Back to home
+          </FocusableButton>
+        </FocusContainer>
       </header>
 
       <div className="settings-page__content">
@@ -49,35 +52,34 @@ export function SettingsPage() {
           </dl>
         </section>
 
-        <section
-          className="settings-panel"
-          aria-labelledby="preferences-heading"
-        >
+        <section className="settings-panel" aria-labelledby="watch-heading">
           <div className="settings-panel__heading">
-            <h2 id="preferences-heading">Preferences</h2>
-            <span className="settings-panel__status">Coming soon</span>
+            <h2 id="watch-heading">Watch Marquee</h2>
+            <span className="settings-panel__status">Embedded</span>
           </div>
-          <div className="settings-placeholders">
-            {FUTURE_SETTINGS.map((setting) => (
-              <div className="settings-placeholder" key={setting.title}>
-                <div>
-                  <h3>{setting.title}</h3>
-                  <p>{setting.description}</p>
-                </div>
-                <span aria-hidden="true">—</span>
-              </div>
-            ))}
-          </div>
+          <p className="settings-panel__copy">
+            Sign-in, account management, authorization, playback, DRM, and
+            streaming are handled by the official Watch Marquee web experience.
+            This app provides the native TV shell and embeds that experience in
+            Watch Live.
+          </p>
         </section>
 
-        <FocusContainer
-          aria-label="Settings actions"
-          className="settings-page__actions"
+        <section
+          className="settings-panel"
+          aria-labelledby="troubleshooting-heading"
         >
-          <FocusableButton onClick={() => navigate('/')}>
-            Back to home
-          </FocusableButton>
-        </FocusContainer>
+          <div className="settings-panel__heading">
+            <h2 id="troubleshooting-heading">Troubleshooting</h2>
+            <span className="settings-panel__status">TV help</span>
+          </div>
+          <ul className="settings-tips">
+            {TROUBLESHOOTING_TIPS.map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
+          </ul>
+        </section>
+
       </div>
     </section>
   )

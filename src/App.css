@@ -363,8 +363,8 @@
 
 .settings-page {
   display: grid;
-  gap: clamp(3rem, 6vw, 7rem);
-  grid-template-columns: minmax(20rem, 0.65fr) minmax(34rem, 1fr);
+  gap: clamp(3rem, 5vw, 6rem);
+  grid-template-columns: minmax(24rem, 0.72fr) minmax(38rem, 1fr);
   min-height: calc(100vh - clamp(6rem, 12vh, 13rem));
   min-height: calc(100dvh - clamp(6rem, 12vh, 13rem));
   place-content: center;
@@ -372,6 +372,8 @@
 
 .settings-page__header {
   align-self: center;
+  display: flex;
+  flex-direction: column;
 }
 
 .settings-page__eyebrow {
@@ -405,7 +407,7 @@
   display: flex;
   flex-direction: column;
   gap: clamp(1rem, 1.5vh, 1.4rem);
-  width: min(100%, 50rem);
+  width: min(100%, 56rem);
 }
 
 .settings-panel {
@@ -445,7 +447,7 @@
 }
 
 .settings-list__row,
-.settings-placeholder {
+.settings-tips li {
   align-items: center;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
@@ -454,8 +456,7 @@
   min-height: 3.4rem;
 }
 
-.settings-list dt,
-.settings-placeholder h3 {
+.settings-list dt {
   color: #b8bbc9;
   font-size: clamp(0.95rem, 1.15vw, 1.2rem);
   font-weight: 600;
@@ -469,29 +470,42 @@
   text-align: right;
 }
 
-.settings-placeholder {
-  padding: 0.8rem 0;
-}
-
-.settings-placeholder h3 {
-  color: #f4f4f8;
-}
-
-.settings-placeholder p {
+.settings-panel__copy {
   color: #8f93a5;
-  font-size: clamp(0.8rem, 0.95vw, 1rem);
-  line-height: 1.4;
-  margin: 0.25rem 0 0;
+  font-size: clamp(0.9rem, 1.05vw, 1.12rem);
+  line-height: 1.55;
+  margin: 0;
 }
 
-.settings-placeholder > span {
-  color: #656979;
-  font-size: 1.5rem;
+.settings-tips {
+  color: #aeb1c0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.settings-tips li {
+  justify-content: flex-start;
+  line-height: 1.45;
+  padding: 0.85rem 0;
+}
+
+.settings-tips li::before {
+  background: #aaa1ff;
+  border-radius: 999px;
+  box-shadow: 0 0 1rem rgba(170, 161, 255, 0.28);
+  content: '';
+  flex: 0 0 auto;
+  height: 0.55rem;
+  width: 0.55rem;
 }
 
 .settings-page__actions {
-  margin-top: 0.2rem;
-  width: min(100%, 25rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.9rem, 1.4vh, 1.25rem);
+  margin-top: clamp(3rem, 7vh, 5.5rem);
+  width: min(100%, 34rem);
 }
 
 .settings-page__actions .focusable-button {
