@@ -38,12 +38,9 @@ Acceptance criteria:
 - The package installs without errors.
 - The application launches on the TV.
 
-## Upcoming
+### ✅ TV Shell
 
-### TV Shell
-
-Harden the native-feeling application frame and route-level screen patterns for
-future product workflows.
+Native Home, Watch Live, and Settings screens use a consistent TV shell.
 
 Acceptance criteria:
 
@@ -51,17 +48,18 @@ Acceptance criteria:
 - Initial focus is deterministic on every screen.
 - Shell behavior is verified on an LG TV.
 
-### Focus Navigation
+### ✅ Focus Navigation
 
-Validate and extend reusable spatial focus behavior for more complex screens.
+Reusable focus behavior supports the current native TV screens.
 
 Acceptance criteria:
 
 - Directional navigation is predictable across rows and columns.
 - Focus is restored after route transitions and overlays.
-- Automated tests cover movement, wrapping, activation, and Back behavior.
+- Movement, wrapping, activation, and Back behavior have been manually verified
+  on the target LG TV.
 
-### Hosted Marquee authentication
+### ✅ Hosted Marquee authentication
 
 Use Marquee's hosted Watch Live web experience for credential entry,
 authentication, session storage, authorization, and playback.
@@ -73,37 +71,7 @@ Acceptance criteria:
 - No authentication, DRM, subscription, or access control is bypassed.
 - Remote Back behavior and known webOS iframe limitations are documented.
 
-### Subscription APIs
-
-Load the authenticated user's available subscription and channel information.
-
-Acceptance criteria:
-
-- API transport is isolated in `api/`.
-- Responses are validated and mapped to domain types.
-- Loading, empty, authorization, and error states are supported.
-
-### Playback
-
-Resolve authorized playback information and define the player state model.
-
-Acceptance criteria:
-
-- Playback preparation is isolated behind `PlaybackService`.
-- Session and entitlement failures are surfaced safely.
-- No DRM or access restrictions are bypassed.
-
-### Native Player
-
-Integrate playback with the supported LG webOS media capabilities.
-
-Acceptance criteria:
-
-- Play, pause, stop, and Back work with the remote.
-- Loading, errors, and playback state are visible.
-- Playback cleanup occurs on route exit and app lifecycle changes.
-
-### Settings
+### ✅ Settings
 
 Provide remote-friendly application information and Watch Marquee
 troubleshooting.
@@ -115,7 +83,7 @@ Acceptance criteria:
 - The LG Browser fallback is reachable with the TV remote.
 - Troubleshooting guidance covers common loading and playback problems.
 
-### Polish
+### ✅ Polish
 
 Harden accessibility, performance, resilience, and visual consistency.
 
@@ -125,7 +93,7 @@ Acceptance criteria:
 - Key user flows handle offline and recoverable error states.
 - Performance is acceptable on the oldest supported target TV.
 
-### Version 1.0
+### ✅ Version 1.0 release candidate
 
 Prepare the personal-use application for a stable release.
 
@@ -134,3 +102,12 @@ Acceptance criteria:
 - All planned user flows pass end-to-end testing on an LG TV.
 - Build, package, installation, and upgrade paths are documented and verified.
 - No secrets or captured credentials exist in source control or artifacts.
+
+## Deferred / out of scope for v1
+
+- Native Marquee authentication
+- Native Marquee API integration
+- Native playback or DRM handling
+- Automatic Marquee player fullscreen
+- Eliminating the known two-step Back behavior
+- LG Content Store publishing

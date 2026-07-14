@@ -3,8 +3,6 @@ import { FocusableButton } from '../components/FocusableButton'
 import { FocusContainer } from '../components/FocusContainer'
 import { openWatchMarqueeInExternalBrowser } from '../services/WebOsBrowserService'
 
-const APP_VERSION = '0.1.0'
-
 const TROUBLESHOOTING_TIPS = [
   'If Watch Live does not load, try opening Watch Marquee in the LG Browser.',
   'If playback stalls, exit fullscreen, return to Watch Live, and start the stream again.',
@@ -50,7 +48,7 @@ export function SettingsPage() {
             </div>
             <div className="settings-list__row">
               <dt>Version</dt>
-              <dd>{APP_VERSION}</dd>
+              <dd>{__APP_VERSION__}</dd>
             </div>
           </dl>
         </section>
