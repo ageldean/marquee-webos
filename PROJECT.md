@@ -8,7 +8,7 @@
 - Prefer local state until state genuinely needs to be shared.
 - Add abstractions only when a concrete use case requires them.
 - Treat TV focus, remote input, performance, and overscan as first-class webOS
-  concerns when those capabilities are introduced.
+  concerns.
 
 ## Runtime structure
 
@@ -24,7 +24,7 @@ bundled and optimized the application.
 
 `src/App.tsx` owns the top-level route table. Shared page framing lives in
 `layouts/AppShell.tsx`, while each route renders a component from `pages/`.
-Unknown routes currently return to the home page.
+Unknown routes return to the home page.
 
 ## Source directories
 
@@ -70,10 +70,11 @@ index.html#/settings
 
 ## State and data
 
-No global state library, API client, authentication flow, or persistence layer
-is configured yet. Add each only when requirements make its ownership and
-lifecycle clear. Prefer component state for isolated UI behavior and promote
-state to `store/` only when multiple distant consumers need it.
+No global state library, native Marquee API client, native authentication flow,
+or native playback service is configured. Watch Live embeds Marquee's hosted
+web experience, and Marquee's page owns sign-in, session persistence,
+authorization, playback, DRM, and streaming. Add new native state or service
+layers only when requirements make their ownership and lifecycle clear.
 
 ## Quality checks
 

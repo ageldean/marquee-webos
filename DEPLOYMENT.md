@@ -70,7 +70,7 @@ This command type-checks the project, lets Vite bundle and minify the production
 application in `dist/`, then packages that directory as:
 
 ```text
-artifacts/com.marquee.app.marquee_0.1.0_all.ipk
+artifacts/com.marquee.app.marquee_1.0.0_all.ipk
 ```
 
 The webOS metadata and icons live in `public/`. Vite copies them unchanged to
@@ -102,7 +102,7 @@ with a reverse-DNS ID owned by the publisher. Keep these three values aligned:
 
 - `version` in `public/appinfo.json`
 - `version` in `package.json`
-- The package filename in the `install` script
+- The package filename in the `install:tv` script
 
 LG treats an application ID as permanent after publication, and installing a
 version already present on a device may require incrementing the version.
