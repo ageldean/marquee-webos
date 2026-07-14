@@ -47,7 +47,7 @@ npm run dev        # Start the development server with hot reload
 npm run lint       # Run ESLint
 npm run build      # Type-check and create a production build in dist/
 npm run package    # Build and package dist/ without re-minifying it
-npm run install:tv # Install the generated 1.0.0 package on the default TV
+npm run install:tv # Install the generated 1.0.1 package on the default TV
 npm run preview    # Serve the production build locally
 ```
 
@@ -61,7 +61,7 @@ The deployable web assets are written to `dist/`, and the webOS package is
 written to:
 
 ```text
-artifacts/com.marquee.app.marquee_1.0.0_all.ipk
+artifacts/com.marquee.app.marquee_1.0.1_all.ipk
 ```
 
 Vite owns JavaScript optimization. The webOS CLI packages the resulting files

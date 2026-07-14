@@ -1,13 +1,13 @@
 {
   "name": "marquee-webos",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "package": "npm run build && ares-package --no-minify --outdir artifacts dist",
-    "install:tv": "ares-install artifacts/com.marquee.app.marquee_1.0.0_all.ipk",
+    "install:tv": "ares-install artifacts/com.marquee.app.marquee_1.0.1_all.ipk",
     "lint": "eslint .",
     "preview": "vite preview"
   },

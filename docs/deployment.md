@@ -85,7 +85,7 @@ This runs the production build, copies `public/appinfo.json` and required assets
 into `dist/`, and creates:
 
 ```text
-artifacts/com.marquee.app.marquee_1.0.0_all.ipk
+artifacts/com.marquee.app.marquee_1.0.1_all.ipk
 ```
 
 Vite performs JavaScript optimization. The webOS CLI packages `dist/` with
