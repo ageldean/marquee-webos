@@ -70,7 +70,7 @@ This command type-checks the project, lets Vite bundle and minify the production
 application in `dist/`, then packages that directory as:
 
 ```text
-artifacts/com.marquee.app.marquee_1.0.0_all.ipk
+artifacts/com.marquee.app.marquee_1.0.1_all.ipk
 ```
 
 The webOS metadata and icons live in `public/`. Vite copies them unchanged to
